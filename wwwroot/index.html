@@ -1,0 +1,254 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Asistan — Bilgi Yönetim Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════════ -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-row">
+                <div class="logo-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5">
+                        <circle cx="8" cy="5.5" r="2.5" />
+                        <path d="M2 13c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <div class="title">AI Asistan</div>
+                    <div class="sub">Bilgi Yönetim Sistemi</div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item active" onclick="goTo('dashboard', this)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="1" y="1" width="6" height="6" rx="1.2" />
+                    <rect x="9" y="1" width="6" height="6" rx="1.2" />
+                    <rect x="1" y="9" width="6" height="6" rx="1.2" />
+                    <rect x="9" y="9" width="6" height="6" rx="1.2" />
+                </svg>
+                Dashboard
+            </div>
+            <div class="nav-item" onclick="goTo('chat', this)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9l-3 2v-2H3a1 1 0 01-1-1V3z" />
+                </svg>
+                Sohbet
+            </div>
+            <div class="nav-item" onclick="goTo('documents', this)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 1h6l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1V2a1 1 0 011-1z" />
+                    <path d="M10 1v3h3M5 8h6M5 11h4" />
+                </svg>
+                Dokümanlar
+            </div>
+            <div class="nav-item" onclick="goTo('upload', this)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 10V3M5 6l3-3 3 3M2 13h12" />
+                </svg>
+                Yükle
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="doc-count-label">Toplam Doküman</div>
+            <div class="doc-count-value" id="sidebarDocCount">—</div>
+        </div>
+
+    </aside>
+
+    <!-- ══════════════════════════════════════════
+         MAIN
+    ══════════════════════════════════════════ -->
+    <main class="main">
+
+        <!-- ── DASHBOARD ── -->
+        <div class="page active" id="dashboard">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Sistem istatistikleri ve genel bakış</p>
+            </div>
+            <div class="page-body">
+
+                <!-- İstatistik kartları -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="#2563eb" stroke-width="1.5">
+                                <path d="M4 1h6l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1V2a1 1 0 011-1z" />
+                                <path d="M10 1v3h3M5 8h6M5 11h4" />
+                            </svg>
+                        </div>
+                        <div class="stat-num" id="statDocs">—</div>
+                        <div class="stat-label">Toplam Doküman</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="1.5">
+                                <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9l-3 2v-2H3a1 1 0 01-1-1V3z" />
+                            </svg>
+                        </div>
+                        <div class="stat-num" id="statQuestions">—</div>
+                        <div class="stat-label">Toplam Soru</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="#7c3aed" stroke-width="1.5">
+                                <circle cx="8" cy="8" r="6" />
+                                <path d="M5 8l2 2 4-4" />
+                            </svg>
+                        </div>
+                        <div class="stat-num" id="statIndexed">—</div>
+                        <div class="stat-label">İndekslenmiş</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="#ea580c" stroke-width="1.5">
+                                <circle cx="8" cy="8" r="6" />
+                                <path d="M8 4v4l2.5 2.5" />
+                            </svg>
+                        </div>
+                        <div class="stat-num" id="statAvgTime">—</div>
+                        <div class="stat-label">Ortalama Yanıt</div>
+                    </div>
+                </div>
+
+                <!-- Alt grid -->
+                <div class="dash-grid">
+                    <div class="panel">
+                        <div class="panel-title">Son Yüklenen Dokümanlar</div>
+                        <div id="recentDocsBody"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">Son Sorular</div>
+                        <div id="recentQBody"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── SOHBET ── -->
+        <div class="page" id="chat">
+            <div class="page-header">
+                <h1>Sohbet</h1>
+                <p>Dokümanlarınız hakkında soru sorun</p>
+            </div>
+
+            <div class="chat-body" id="chatBody">
+                <!-- İlk karşılama mesajı -->
+                <div class="msg ai">
+                    <div class="msg-avatar">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5">
+                            <circle cx="8" cy="5.5" r="2.5" />
+                            <path d="M2 13c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5" />
+                        </svg>
+                    </div>
+                    <div class="bubble">Merhaba! Size yüklediğiniz dokümanlar hakkında nasıl yardımcı olabilirim?</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-row">
+                    <input class="chat-input"
+                           id="chatInput"
+                           placeholder="Bir soru sorun..."
+                           onkeydown="if(event.key==='Enter' && !event.shiftKey) sendMessage()"
+                           autocomplete="off">
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 8l12-6-6 12V9L2 8z" />
+                        </svg>
+                        Gönder
+                    </button>
+                </div>
+                <div class="chat-hint">AI asistan dokümanlarınızdaki bilgilere dayanarak cevap verecektir</div>
+            </div>
+        </div>
+
+        <!-- ── DOKÜMANLAR ── -->
+        <div class="page" id="documents">
+            <div class="page-header">
+                <h1>Dokümanlar</h1>
+                <p>Yüklenen dokümanlarınızı yönetin</p>
+            </div>
+            <div class="page-body">
+                <div class="docs-table">
+                    <div class="t-head">
+                        <div>DOKÜMAN</div>
+                        <div>DURUM</div>
+                        <div>BOYUT</div>
+                        <div>SAYFALAR</div>
+                        <div>PARÇALAR</div>
+                        <div>YÜKLENME</div>
+                        <div></div>
+                    </div>
+                    <!-- Satırlar JS tarafından doldurulur -->
+                    <div id="docsTableBody"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── YÜKLE ── -->
+        <div class="page" id="upload">
+            <div class="page-header">
+                <h1>Doküman Yükle</h1>
+                <p>PDF, DOCX veya TXT formatında dokümanlar yükleyin</p>
+            </div>
+            <div class="page-body">
+
+                <div class="drop-zone"
+                     id="dropZone"
+                     ondragover="event.preventDefault(); this.classList.add('drag')"
+                     ondragleave="this.classList.remove('drag')"
+                     ondrop="onDrop(event)">
+                    <div class="up-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 15V4M8 8l4-4 4 4M4 18h16" />
+                        </svg>
+                    </div>
+                    <h3>Dosyaları sürükleyin ve bırakın</h3>
+                    <p>veya dosya seçmek için tıklayın</p>
+                    <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+                        Dosya Seç
+                    </button>
+                    <div class="drop-hint">PDF, DOCX, TXT (Maks. 200MB)</div>
+                </div>
+
+                <input type="file"
+                       id="fileInput"
+                       style="display:none"
+                       multiple
+                       accept=".pdf,.docx,.txt"
+                       onchange="handleFiles(this.files)">
+
+                <div class="queue-wrap" id="queueWrap">
+                    <div class="queue-title">Yükleme Kuyruğu</div>
+                    <div id="queueList"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
